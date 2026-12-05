@@ -5,7 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Время Приключений в мире IT и AI — Интерактивный кейноут</title>
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Встроенная безопасная заглушка вместо внешнего GSAP, чтобы ничего не падало без интернета
+    window.gsap = window.gsap || {
+      to: (el, vars) => {
+        if (!el) return;
+        const list = typeof el === 'string' ? document.querySelectorAll(el) : (el.length !== undefined && !el.nodeType ? el : [el]);
+        list.forEach(item => {
+          if (!item || !item.style) return;
+          if (vars.opacity !== undefined) item.style.opacity = vars.opacity;
+          if (vars.display !== undefined) item.style.display = vars.display;
+          if (vars.left !== undefined) item.style.left = vars.left;
+          if (vars.onUpdate) { vars.v = vars.v || 0; vars.onUpdate(); }
+          if (vars.onComplete) vars.onComplete();
+        });
+      },
+      from: () => {},
+      fromTo: (el, fromVars, toVars) => {
+        if (!el) return;
+        const list = typeof el === 'string' ? document.querySelectorAll(el) : (el.length !== undefined && !el.nodeType ? el : [el]);
+        list.forEach(item => {
+          if (!item || !item.style) return;
+          if (toVars && toVars.opacity !== undefined) item.style.opacity = toVars.opacity;
+          if (toVars && toVars.onComplete) toVars.onComplete();
+        });
+      },
+      set: (el, vars) => {
+        if (!el) return;
+        const list = typeof el === 'string' ? document.querySelectorAll(el) : (el.length !== undefined && !el.nodeType ? el : [el]);
+        list.forEach(item => {
+          if (!item || !item.style) return;
+          if (vars.scaleX !== undefined) item.style.transform = `scaleX(${vars.scaleX})`;
+        });
+      },
+      killTweensOf: () => {}
+    };
+  </script>
 </head>
 <body>
 
@@ -26,7 +61,7 @@
   <div class="scrim-overlay"></div>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- Intro Curtain (Authentic Adventure Time Cartoon Title Design + Author Footer) -->
+  <!-- Intro Curtain -->
   <div id="intro-curtain">
     <div class="intro-sunburst"></div>
 
@@ -36,7 +71,6 @@
     <div class="intro-content-wrap">
       <div class="intro-pill">⚔️ Эпизод 1 · Исследование рынка труда hh.ru</div>
 
-      <!-- Authentic Adventure Time Style Arched Red/Gold Ribbon + Sword Title Logo -->
       <svg class="at-logo-svg" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Время Приключений в мире IT и AI">
         <defs>
           <linearGradient id="redRibbon" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -58,20 +92,14 @@
           <path id="botArc" d="M 125,212 Q 410,168 695,212" />
         </defs>
 
-        <!-- Golden Sword piercing horizontally behind the title like in the show logo -->
         <g transform="translate(410, 128) rotate(-3)">
-          <!-- Blade -->
           <polygon points="-370,-11 335,-14 378,0 335,14 -370,11" fill="url(#bladeGrad)" stroke="#16131c" stroke-width="6" stroke-linejoin="round"/>
           <line x1="-355" y1="0" x2="335" y2="0" stroke="#90a4ae" stroke-width="3"/>
-          <!-- Hilt Guard -->
           <rect x="-325" y="-34" width="18" height="68" rx="8" fill="#ffd54f" stroke="#16131c" stroke-width="6"/>
-          <!-- Grip -->
           <rect x="-368" y="-12" width="43" height="24" rx="5" fill="#6d4c41" stroke="#16131c" stroke-width="6"/>
-          <!-- Pommel Gem -->
           <circle cx="-376" cy="0" r="14" fill="#ff5252" stroke="#16131c" stroke-width="6"/>
         </g>
 
-        <!-- Upper Arched Red Cartoon Letters: ВРЕМЯ ПРИКЛЮЧЕНИЙ -->
         <text font-family="'Fredoka', sans-serif" font-weight="700" font-size="56" letter-spacing="2" text-anchor="middle">
           <textPath href="#topArc" startOffset="50%" stroke="#16131c" stroke-width="14" stroke-linejoin="round" paint-order="stroke">
             ВРЕМЯ ПРИКЛЮЧЕНИЙ
@@ -83,7 +111,6 @@
           </textPath>
         </text>
 
-        <!-- Lower Arched Yellow/Gold Cartoon Letters: В МИРЕ IT И AI -->
         <text font-family="'Fredoka', sans-serif" font-weight="700" font-size="52" letter-spacing="3" text-anchor="middle">
           <textPath href="#botArc" startOffset="50%" stroke="#16131c" stroke-width="13" stroke-linejoin="round" paint-order="stroke">
             В МИРЕ IT И AI!
@@ -95,7 +122,6 @@
           </textPath>
         </text>
 
-        <!-- Cute Cartoon Sparkles -->
         <polygon points="105,46 110,60 124,65 110,70 105,84 100,70 86,65 100,60" fill="#fff59d" stroke="#16131c" stroke-width="3.5"/>
         <polygon points="718,44 722,56 734,60 722,64 718,76 714,64 702,60 714,56" fill="#80deea" stroke="#16131c" stroke-width="3.5"/>
       </svg>
@@ -103,10 +129,9 @@
       <p class="intro-desc" style="text-shadow: 0 2px 8px rgba(0,0,0,0.9);">
         Разбираем 1 565 реальных вакансий по России за 30 дней: классическая разработка против AI/ML и LLM.
       </p>
-      <button id="start-show-btn" onclick="startPresentation()">▶ ЗАПУСТИТЬ КЕЙНОУТ</button>
+      <button id="start-show-btn" type="button" onclick="forceStartPresentation()">▶ ЗАПУСТИТЬ КЕЙНОУТ</button>
     </div>
 
-    <!-- Author Signature at the bottom in small neat font -->
     <div class="intro-author-footer">Григорьева Лилиана Михайловна · БИ-2602</div>
   </div>
 
@@ -124,18 +149,18 @@
       <div>
         <span class="kicker">Аналитика рынка труда</span>
         <h1 class="slide-title">Заменит ли AI программистов или создаст новую элиту?</h1>
-        <p class="slide-lead" data-typewriter="Сравниваем 1 565 уникальных вакансий с hh.ru за 30 дней: объём рынка, порог входа, географию и зарплатные медианы."></p>
+        <p class="slide-lead" data-typewriter="Сравниваем 1 565 уникальных вакансий с hh.ru за 30 дней: объём рынка, порог входа, географию и зарплатные медианы.">Сравниваем 1 565 уникальных вакансий с hh.ru за 30 дней: объём рынка, порог входа, географию и зарплатные медианы.</p>
         <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-num" data-count="1565">0</div>
+            <div class="kpi-num" data-count="1565">1 565</div>
             <div class="kpi-label">уникальных вакансий</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-num" data-count="30" data-suffix=" дн.">0</div>
+            <div class="kpi-num" data-count="30" data-suffix=" дн.">30 дн.</div>
             <div class="kpi-label">срез активности hh.ru</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-num" data-count="2">0</div>
+            <div class="kpi-num" data-count="2">2</div>
             <div class="kpi-label">полюса рынка</div>
           </div>
         </div>
@@ -166,7 +191,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: Standalone Princess Bubblegum cutout -->
+    <!-- SLIDE 3: Princess Bubblegum -->
     <section class="slide layout-pipeline">
       <div class="char-cutout" data-name="Принцесса Бубльгум" data-quotes='["Я проверила строгую очистку выборки: удалила все дубли по ID и перевела зарплаты в чистые рубли Net!", "Наука требует точности: 30 дней мониторинга API hh.ru по всей стране дали нам эталонный датасет."]'>
         <img src="pb.png" alt="Принцесса Бубльгум" />
@@ -251,22 +276,22 @@
               <span>Без опыта (Стажёр / Junior)</span>
               <span>Классика много · AI ~4%</span>
             </div>
-            <div class="bar-track" style="margin-bottom:0.35rem;"><div class="bar-fill" data-width="65%" style="background:#29b6f6;">Классика</div></div>
-            <div class="bar-track"><div class="bar-fill" data-width="14%" style="background:#ff80ab;">AI 4%</div></div>
+            <div class="bar-track" style="margin-bottom:0.35rem;"><div class="bar-fill" data-width="65%" style="width:65%; background:#29b6f6;">Классика</div></div>
+            <div class="bar-track"><div class="bar-fill" data-width="14%" style="width:14%; background:#ff80ab;">AI 4%</div></div>
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.3rem;">
               <span>Middle (1–3 года)</span>
               <span>Массовый спрос</span>
             </div>
-            <div class="bar-track"><div class="bar-fill" data-width="76%" style="background:#00e676;">1–3 года</div></div>
+            <div class="bar-track"><div class="bar-fill" data-width="76%" style="width:76%; background:#00e676;">1–3 года</div></div>
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.3rem;">
               <span>Senior / Lead (3–6+ лет продакшена)</span>
               <span>До 58% в AI</span>
             </div>
-            <div class="bar-track"><div class="bar-fill" data-width="88%" style="background:#ffd54f;">3–6+ лет</div></div>
+            <div class="bar-track"><div class="bar-fill" data-width="88%" style="width:88%; background:#ffd54f;">3–6+ лет</div></div>
           </div>
         </div>
         <div class="char-cutout" data-name="Ледяной Король" data-quotes='["Ха-ха! В моё Ледяное королевство AI без 3–6 лет продакшена не пробраться — там всего 4% вакансий без опыта!", "Хочешь войти в IT с нуля? Начинай с классической разработки — там полно стажировок!"]'>
@@ -278,4 +303,187 @@
     <!-- SLIDE 7: LSP -->
     <section class="slide layout-geo">
       <div class="char-cutout" data-name="Принцесса Пупырка" data-quotes='["О мой Глоб! Целых 74% AI-вакансий тусуются в Москве и Питере — прямо как VIP-вечеринка в Пупырчатом королевстве!", "Но если ты живёшь в регионе — удалёнка открывает портал в столичные AI-команды!"]'>
-        <img src="lsp.png
+        <img src="lsp.png" alt="Принцесса Пупырка" />
+      </div>
+      <div>
+        <span class="kicker" style="background:#ce93d8;">География</span>
+        <h2 class="slide-title">Столицы притягивают AI, регионы держат классику</h2>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; margin-top:0.8rem;">
+          <div class="at-card">
+            <h3 style="font-family:'Fredoka',sans-serif; color:#ff80ab; margin-bottom:0.35rem;">🏙️ Москва и СПб</h3>
+            <p class="slide-lead">До <span class="hl-pink">74% AI/ML-вакансий</span>, крупные команды и R&D.</p>
+          </div>
+          <div class="at-card">
+            <h3 style="font-family:'Fredoka',sans-serif; color:#4fc3f7; margin-bottom:0.35rem;">🗺️ Регионы РФ</h3>
+            <p class="slide-lead">Высокий спрос на <span class="hl-cyan">1С и веб-разработку</span>.</p>
+          </div>
+          <div class="at-card">
+            <h3 style="font-family:'Fredoka',sans-serif; color:#aeea00; margin-bottom:0.35rem;">🌍 Удалёнка</h3>
+            <p class="slide-lead">Открывает доступ к столичным AI-командам из любого города.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Lemongrab -->
+    <section class="slide layout-salary">
+      <div class="at-card">
+        <span class="kicker">Инсайт №3 · Зарплаты (Net, ₽)</span>
+        <h2 class="slide-title" style="font-size:2rem;">Медианные вилки по уровням</h2>
+        <div style="display:flex; flex-direction:column; gap:0.8rem; margin-top:0.8rem;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.25rem;">
+              <span>Стажёр / Junior (Классика)</span>
+              <span class="hl-cyan" data-count="55000" data-suffix=" ₽">55 000 ₽</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="24%" style="width:24%; background:#4fc3f7;">55k</div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.25rem;">
+              <span>Middle (Классика)</span>
+              <span class="hl-lime" data-count="150000" data-suffix=" ₽">150 000 ₽</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="52%" style="width:52%; background:#00e676;">150k</div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.25rem;">
+              <span>Медиана AI / ML</span>
+              <span class="hl-gold" data-count="225000" data-suffix=" ₽">225 000 ₽</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="76%" style="width:76%; background:#ffd54f;">225k</div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:0.25rem;">
+              <span>Senior ML / LLM</span>
+              <span class="hl-pink" data-count="350000" data-suffix="+ ₽">350 000+ ₽</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-width="98%" style="width:98%; background:#ff80ab;">350k+</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="char-cutout" data-name="Граф Лимонохват" data-quotes='["НЕПРИЕМЛЕМО! В классике Junior получает ~55 000 ₽, а в AI медиана уже 225 000 ₽! ПРИЕМЛЕМО!", "Senior ML и LLM пробивают потолок 350 000+ ₽ — премия за AI достигает +75 000–200 000 ₽!"]'>
+        <img src="lemongrab.png" alt="Лимонохват" />
+        <div class="at-card-light" style="margin-top:0.6rem; padding:0.6rem 0.9rem; text-align:center;">
+          <strong style="font-size:0.86rem;">Премия за AI: +75 000 – 200 000 ₽</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Finn -->
+    <section class="slide layout-matrix">
+      <div class="char-cutout" data-name="Финн Парнишка" data-quotes='["Я подготовил сравнительную таблицу: классика — это массовый наём, а AI — точечная охота за архитекторами.", "В AI выше планка по математике, LLM/ML и продакшену, зато и доход выше!"]'>
+        <img src="finn.png" alt="Финн" />
+      </div>
+      <div>
+        <span class="kicker" style="background:#ffb74d;">Матрица сравнения</span>
+        <h2 class="slide-title">Две разные модели найма</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin-top:0.7rem;">
+          <div class="at-card"><strong>Объём:</strong> классика — массовый спрос; AI — точечный R&D-найм.</div>
+          <div class="at-card"><strong>Вход:</strong> старт в IT проще через классический стек.</div>
+          <div class="at-card"><strong>Требования:</strong> в AI выше планка по математике, LLM/ML и продакшену.</div>
+          <div class="at-card"><strong>Доход:</strong> AI поднимает верхнюю планку компенсации.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Baby Finn -->
+    <section class="slide layout-formula">
+      <div>
+        <span class="kicker" style="background:#00e676;">Итоговый вывод</span>
+        <h2 class="slide-title">AI не убивает разработчиков — он усиливает базу</h2>
+      </div>
+      <div class="formula-grid">
+        <div style="display:flex; flex-direction:column; gap:0.9rem;">
+          <div class="at-card-light" style="text-align:center;">
+            <strong style="font-family:'Fredoka',sans-serif; font-size:1.32rem;">
+              Классический Backend + Интеграция LLM / RAG / Agents = Сильный инженер будущего
+            </strong>
+          </div>
+          <div class="at-card">
+            <ul class="at-list">
+              <li>Бизнесу нужен надёжный код и инфраструктура вокруг AI-моделей.</li>
+              <li>Комбинация классической инженерии и AI-инструментов даёт максимум ценности.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="char-cutout" data-name="Финн" data-quotes='["Математично! Качай классический бэкенд (Python / C# / API) и прикручивай к нему LLM и RAG — это максимум ценности!", "Фундамент никуда не исчезает: AI усиливает сильных инженеров, а не заменяет их."]'>
+          <img src="baby_finn.png" alt="Финн" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Gunter & Live AI Chat -->
+    <section class="slide layout-finale">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+        <span class="kicker" style="background:#ffeb3b;">Финал и живой AI-ассистент</span>
+        <h2 class="slide-title">Спасибо за внимание!</h2>
+        <p class="slide-lead" style="margin-bottom:0.8rem;">
+          Спроси пингвина <strong>Гантера</strong> о чём угодно — он отвечает как настоящий ИИ!
+        </p>
+        <div class="char-cutout" data-name="Пингвин Гантер" data-quotes='["Венк! Я знаю все 1 565 вакансий наизусть! Напиши мне любой вопрос в чате справа!", "Венк-венк! Можешь спросить меня про зарплаты, 82% против 18%, стажировки или будущее IT!"]'>
+          <img src="gunter.png" alt="Пингвин Гантер" />
+        </div>
+      </div>
+
+      <div class="gunter-ai-panel">
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <img src="gunter.png" alt="Гантер" style="width:42px; height:48px; object-fit:contain;" />
+          <div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.15rem; color:#ffd54f;">🐧 Гантер AI · Отвечает на любые вопросы</div>
+            <div style="font-size:0.8rem; color:#94a3b8;">Умный пингвин-помощник · Отвечает на любые вопросы</div>
+          </div>
+        </div>
+
+        <div id="gunter-chat-log" class="gunter-chat-log">
+          <div class="msg-gunter">Венк! 🐧 Приветик! Я Гантер — твой милый, добрый и старательный пингвинчик-заинька! Задавай любой вопрос про исследование hh.ru, IT, код или вообще на любую тему — всё с радостью подскажу 💕</div>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="q-chip" data-q="Какие зарплаты в классике и AI?">💰 Зарплаты</button>
+          <button class="q-chip" data-q="Какая доля вакансий у AI и классики?">📊 82% vs 18%</button>
+          <button class="q-chip" data-q="С чего лучше начать новичку в IT?">🚀 Совет новичку</button>
+          <button class="q-chip" data-q="Что будет с программистами через 5 лет?">🔮 Прогноз на 5 лет</button>
+        </div>
+
+        <div class="gunter-input-row">
+          <input id="gunter-question-input" type="text" placeholder="Спроси Гантера о чём угодно..." />
+          <button id="gunter-ask-btn">Спросить</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Walking Gunter Runner Along Bottom -->
+  <div id="gunter-runner-layer">
+    <div id="gunter-runner" title="Кликни на Гантера — сделает трюк!">
+      <div id="gunter-runner-bubble">Венк! 🐧</div>
+      <div id="gunter-walker">
+        <img id="gunter-sprite" src="gunter.png" alt="Пингвин Гантер" />
+        <div class="gunter-foot left-foot"></div>
+        <div class="gunter-foot right-foot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav id="nav-dock">
+    <button id="prev-btn" class="nav-btn" disabled>◀ Назад</button>
+    <div id="dots-track" class="dots-track"></div>
+    <span id="slide-counter" class="slide-counter">01 / 11</span>
+    <button id="next-btn" class="nav-btn">Вперёд ▶</button>
+  </nav>
+
+  <script>
+    function forceStartPresentation() {
+      const curtain = document.getElementById('intro-curtain');
+      if (curtain) curtain.style.display = 'none';
+      const firstSlide = document.querySelector('.slide');
+      const firstBg = document.querySelector('.bg-layer');
+      if (firstSlide) firstSlide.classList.add('active');
+      if (firstBg) firstBg.classList.add('active');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
