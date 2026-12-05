@@ -39,6 +39,7 @@ html, body {
   inset: 0;
   background-size: cover;
   background-position: center center;
+  background-repeat: no-repeat;
   opacity: 0;
   transform: scale(1.06);
   transition: opacity 0.85s ease, transform 1.4s ease;
@@ -151,7 +152,7 @@ html, body {
 .slide {
   position: absolute;
   inset: 0;
-  padding: 2.3rem 3.8rem 6.5rem 3.8rem;
+  padding: clamp(1.4rem, 3vw, 2.3rem) clamp(1.8rem, 4vw, 3.8rem) clamp(5.5rem, 9vh, 6.8rem) clamp(1.8rem, 4vw, 3.8rem);
   display: grid;
   opacity: 0;
   visibility: hidden;
@@ -179,7 +180,7 @@ html, body {
 
 .char-cutout img {
   max-width: 100%;
-  max-height: 265px;
+  max-height: clamp(150px, 28vh, 265px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -629,6 +630,7 @@ html, body {
   border-radius: 999px;
   padding: 0.38rem 0.95rem;
   box-shadow: 0 5px 0 var(--ink);
+  max-width: 96vw;
 }
 
 .nav-btn {
@@ -689,7 +691,9 @@ html, body {
   left: 22px;
   z-index: 90;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.55rem;
+  max-width: calc(100vw - 44px);
 }
 
 .hud-pill {
@@ -714,14 +718,13 @@ html, body {
   50%, 100% { opacity: 0; }
 }
 
-
 /* ============================================================================
    CHEERFUL ADVENTURE TIME CARTOON INTRO SPLASH SCREEN
    ============================================================================ */
 #intro-curtain {
   background:
     radial-gradient(circle at 50% 42%, rgba(41, 182, 246, 0.38) 0%, rgba(15, 23, 42, 0.78) 65%, rgba(7, 11, 23, 0.94) 100%),
-    url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/2da667d1-b12c-4b40-92a7-a657d9be4482/dbn8e0l-1d059cb3-8353-4b95-a522-680df5b86157.png/v1/fill/w_1192,h_670,q_70,strp/adventure_time_finn_and_jake_s_tree_house_by_deskj_dbn8e0l-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MzI1MCIsInBhdGgiOiIvZi8yZGE2NjdkMS1iMTJjLTRiNDAtOTJhNy1hNjU3ZDliZTQ0ODIvZGJuOGUwbC0xZDA1OWNiMy04MzUzLTRiOTUtYTUyMi02ODBkZjViODYxNTcucG5nIiwid2lkdGgiOiI8PTU3ODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.jaoKNVTv3jjk1Yxk-4-rp2d86q2cJC_iFmFpKJq9T_s') center/cover no-repeat !important;
+    url('bg_treehouse.jpg') center/cover no-repeat !important;
   overflow: hidden;
 }
 
@@ -803,7 +806,6 @@ html, body {
 @media (max-width: 900px) {
   .intro-hero-left, .intro-hero-right { display: none; }
 }
-
 
 .gunter-chat-log {
   gap: 0.72rem;
